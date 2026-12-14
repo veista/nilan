@@ -209,7 +209,7 @@ views:
       - type: markdown
         content: The compressor heats water when the lower tank sensor (T12) falls below this setpoint. Tap the tile to edit it. The manual's range for this model is 5–60 °C.
     - type: heading
-      heading: Treatment and priority
+      heading: Legionella treatment
       heading_style: subtitle
       icon: mdi:calendar-cog
     - type: vertical-stack
@@ -223,14 +223,22 @@ views:
           Choose a weekday for the weekly treatment. The cycle starts at 01:00 and requires the supplementary electric heater to be enabled.
 
           **Legionella stop temperature** is the treatment target. Set it on the Nilan control panel.
+    - type: heading
+      heading: Hot water vs. cooling
+      heading_style: subtitle
+      icon: mdi:priority-high
     - type: vertical-stack
       cards:
       - type: entities
         entities:
         - entity: select.compressor_heating_priority
-          name: Priority
+          name: Compressor priority
       - type: markdown
-        content: Choose whether the compressor prioritises hot water (Water) or supply-air cooling (Air) when both are needed.
+        content: |-
+          This setting matters when the unit needs to heat the tank and actively cool the supply air at the same time.
+
+          - **Water (factory default)** — Heats the tank first. Active cooling pauses while the heat pump produces hot water.
+          - **Air (called Inlet in the manual)** — Cools the supply air first. Heat removed from the air goes into the tank, so the water still warms, more slowly than in Water mode.
     - type: markdown
       content: "[Nilan S24 VP 18 M2 EK GB manual · page 14](https://www.en.nilan.dk/Files/Files/Engelsk/Downloads/4.%20Software%20instructions/S24%20VP%2018%20M2%20EK%20GB.pdf#page=14)"
   - type: grid
