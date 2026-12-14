@@ -57,7 +57,7 @@ views:
         - **Off** Stops normal operation.
         - **Auto** Uses the configured operating settings.
         - **Heat** Prevents cooling and bypass operation.
-        - **Cool** Allows cooling when the configured conditions are met.
+        - **Cool** Allows active cooling when the configured conditions are met, including during winter mode.
     - type: markdown
       content: "[Manual · p. 9](https://www.en.nilan.dk/Files/Files/Engelsk/Downloads/4.%20Software%20instructions/S24%20VP%2018%20M2%20EK%20GB.pdf#page=9)"
     - type: heading
@@ -108,7 +108,7 @@ views:
       heading: Week programs
       icon: mdi:calendar-week
     - type: markdown
-      content: Use the Nilan panel to select or edit its three weekly programs. A program can set fan level and room temperature at scheduled times. The integration currently has no controls for the controller’s weekly programs.
+      content: Select or edit one of the three weekly programs on the Nilan panel. Each scheduled change can set a fan level and room target. An unscheduled period keeps the last scheduled settings until the next change.
     - type: markdown
       content: "[Manual · p. 12](https://www.en.nilan.dk/Files/Files/Engelsk/Downloads/4.%20Software%20instructions/S24%20VP%2018%20M2%20EK%20GB.pdf#page=12)"
   - type: grid
@@ -141,7 +141,7 @@ views:
       - binary_sensor.circulation_pump
     - type: markdown
       content: |-
-        - **Heating mode** Off disables central heating. Heating and Requirement (called Demand in the manual) select the heating strategy.
+        - **Heating mode** Off disables central heating. Heating uses outdoor temperature to regulate flow. Requirement (Demand in the manual) also takes room temperature into account.
         - **Circulation pump** Continuous runs the pump constantly. Energy runs it as needed.
     - type: markdown
       content: "[Manual · p. 13](https://www.en.nilan.dk/Files/Files/Engelsk/Downloads/4.%20Software%20instructions/S24%20VP%2018%20M2%20EK%20GB.pdf#page=13)"
@@ -164,11 +164,11 @@ views:
       - sensor.supply_water_temperature_t14
     - type: markdown
       content: |-
-        - **Minimum and maximum** Limit the temperature of water supplied to the heating circuit.
+        - **Minimum and maximum** Bound the controller’s flow-temperature target. Compare that target with the T14 reading to see the actual supply-water temperature.
         - **Weather compensation curve** Sets how the controller adjusts flow temperature with outdoor temperature.
-        - **Heating curve offset** Shifts the curve’s flow-temperature target.
+        - **Heating curve offset** In Requirement mode, this offset shifts the point at which central heating starts so it can start later.
     - type: markdown
-      content: The demand-mode start delay is set on the Nilan panel.
+      content: In Requirement mode, set the start delay on the Nilan panel. It is the wait between detecting heating demand and starting the after-heating element.
     - type: markdown
       content: "[Manual · p. 13](https://www.en.nilan.dk/Files/Files/Engelsk/Downloads/4.%20Software%20instructions/S24%20VP%2018%20M2%20EK%20GB.pdf#page=13) · [Manual · p. 14](https://www.en.nilan.dk/Files/Files/Engelsk/Downloads/4.%20Software%20instructions/S24%20VP%2018%20M2%20EK%20GB.pdf#page=14)"
   - type: grid
@@ -255,8 +255,8 @@ views:
         name: Ventilation at cooling
     - type: markdown
       content: |-
-        - **Cooling setpoint offset** Active cooling can start when the extract-air temperature exceeds the room target by this amount.
-        - **Ventilation at cooling** Chooses the fan level during cooling. Off keeps the current level.
+        - **Cooling setpoint offset** Off disables active cooling. An offset of +3 °C with a 22 °C room target gives a 25 °C start threshold. The compressor stops once the measured extract air falls below 24 °C.
+        - **Ventilation at cooling** Chooses the fan level for cooling, including bypass cooling. Off leaves the fan level as it was. See Hot water vs. cooling for what happens when the tank also needs heat.
     - type: markdown
       content: "[Manual · p. 15](https://www.en.nilan.dk/Files/Files/Engelsk/Downloads/4.%20Software%20instructions/S24%20VP%2018%20M2%20EK%20GB.pdf#page=15)"
   - type: grid
@@ -284,7 +284,7 @@ views:
         name: Ventilation at low humidity
       - sensor.humidity
     - type: markdown
-      content: Below the threshold, the controller can switch to the chosen low-humidity fan level.
+      content: When measured humidity falls below the threshold, the controller uses the selected low-humidity fan level. Off disables this response.
     - type: markdown
       content: "[Manual · p. 16](https://www.en.nilan.dk/Files/Files/Engelsk/Downloads/4.%20Software%20instructions/S24%20VP%2018%20M2%20EK%20GB.pdf#page=16)"
     - type: heading
@@ -301,8 +301,8 @@ views:
       - sensor.24h_average_humidity
     - type: markdown
       content: |-
-        - **Ventilation at high humidity** Chooses the fan level for temporary humidity rises against the recent average.
-        - **Maximum boost time** Caps the high-humidity ventilation period. It can end earlier as humidity falls.
+        - **Ventilation at high humidity** Chooses the boost fan level for a humidity rise relative to the rolling 24-hour average.
+        - **Maximum boost time** Caps the boost duration. Boost can end early when humidity drops to within 3 percentage points of the average. If the timer expires, the humidity at that point becomes the new reference.
   - type: grid
     cards:
     - type: heading
@@ -319,7 +319,7 @@ views:
       - entity: number.co2_low_limit
         name: Normal CO₂ level
     - type: markdown
-      content: CO₂ ventilation requires the optional sensor and the Humidity + CO₂ service mode. Set the high fan level and the thresholds for increasing airflow and returning to normal. If your controller does not expose these settings in Home Assistant, use the Nilan panel.
+      content: CO₂ ventilation requires the optional sensor and the Humidity + CO₂ service mode. The High CO₂ level starts the selected boost, and the Normal CO₂ level ends it. The two thresholds let the controller stay in boost while the reading falls between them. If your controller does not expose these settings in Home Assistant, use the Nilan panel.
     - type: markdown
       content: "[Manual · p. 17](https://www.en.nilan.dk/Files/Files/Engelsk/Downloads/4.%20Software%20instructions/S24%20VP%2018%20M2%20EK%20GB.pdf#page=17) · [Manual · p. 26](https://www.en.nilan.dk/Files/Files/Engelsk/Downloads/4.%20Software%20instructions/S24%20VP%2018%20M2%20EK%20GB.pdf#page=26)"
   - type: grid
@@ -342,7 +342,7 @@ views:
         columns: full
     - type: markdown
       content: |-
-        - **Water** Can pause supply air while producing hot water.
+        - **Water** Pauses the supply fan while the tank needs heat. The fan keeps running in cooling mode.
         - **Comfort** Keeps supply and extract at the same fan level.
         - **Energy** Adjusts supply air using the condenser temperature curve.
     - type: entities
@@ -353,7 +353,7 @@ views:
       - entity: number.high_temperature_curve
         name: High temperature curve
     - type: markdown
-      content: The two curve setpoints define the low and high fan steps in Energy mode.
+      content: In Energy mode, the low curve sets the condenser-temperature point for supply fan level 1 and the high curve sets the point for level 4. The controller steps the supply fan between those levels as condenser temperature changes.
     - type: markdown
       content: "[Manual · p. 18](https://www.en.nilan.dk/Files/Files/Engelsk/Downloads/4.%20Software%20instructions/S24%20VP%2018%20M2%20EK%20GB.pdf#page=18) · [Manual · p. 19](https://www.en.nilan.dk/Files/Files/Engelsk/Downloads/4.%20Software%20instructions/S24%20VP%2018%20M2%20EK%20GB.pdf#page=19)"
     - type: heading
@@ -372,7 +372,7 @@ views:
     - type: markdown
       content: |-
         - **Low-temperature compressor start** Outdoor temperature at which the heat pump can start even without heating demand.
-        - **Winter low fan level and threshold** Choose the ventilation level used below the outdoor temperature threshold.
+        - **Winter low fan level and threshold** In Comfort mode, choose the fan step used below the outdoor temperature threshold. Off disables this override.
   - type: grid
     cards:
     - type: heading
@@ -386,7 +386,7 @@ views:
       - sensor.days_since_air_filter_change
       - sensor.days_to_air_filter_change
     - type: markdown
-      content: Sets the reminder interval. The readings show elapsed and remaining days. Use the Alarm section after addressing a filter alarm.
+      content: Sets the filter reminder interval. The manual lists 90 days as the factory setting. The readings show elapsed and remaining days. After replacing the filters, use the Alarm section to clear the reminder.
     - type: markdown
       content: "[Manual · p. 19](https://www.en.nilan.dk/Files/Files/Engelsk/Downloads/4.%20Software%20instructions/S24%20VP%2018%20M2%20EK%20GB.pdf#page=19)"
   - type: grid
@@ -410,7 +410,7 @@ views:
       - entity: number.maximum_supply_air_temperature_in_winter
         name: Winter maximum
     - type: markdown
-      content: These set the controller’s seasonal supply-air limits. Actual supply air can fall below the heating minimum when the house needs no heat.
+      content: The seasonal minimums are supply-air targets while heating. When the house needs no heat, measured supply air may fall below the selected minimum. The integration also exposes upper limits. Page 20 describes the minimums and the seasonal changeover.
     - type: markdown
       content: "[Manual · p. 20](https://www.en.nilan.dk/Files/Files/Engelsk/Downloads/4.%20Software%20instructions/S24%20VP%2018%20M2%20EK%20GB.pdf#page=20)"
     - type: heading
@@ -520,7 +520,7 @@ views:
     - type: markdown
       content: |-
         - **Program** Chooses what the external input does. The chosen program determines which other fields apply.
-        - **Duration** Sets the override time for a timed program.
+        - **Duration** For a timed program, sets how long the override continues after the external signal ends.
         - **Fan level and room temperature** Set the temporary fan step and room target where supported.
         - **External heating offset** Shifts the external heating threshold when the offset program is selected.
     - type: markdown
@@ -546,7 +546,7 @@ views:
     - type: markdown
       content: |-
         - **Program** Chooses what the external input does. The chosen program determines which other fields apply.
-        - **Duration** Sets the override time for a timed program.
+        - **Duration** For a timed program, sets how long the override continues after the external signal ends.
         - **Fan level and room temperature** Set the temporary fan step and room target where supported.
         - **External heating offset** Shifts the external heating threshold when the offset program is selected.
     - type: markdown
@@ -672,7 +672,7 @@ views:
       - binary_sensor.defrost
     - type: markdown
       content: |-
-        - **Supply air during defrost** Chooses the fan behaviour while de-icing.
+        - **Supply air during defrost** None stops the supply fan, User keeps a constant airflow, and Low reduces the airflow during de-icing.
         - **T6 start and stop** Set the evaporator temperatures at which the cycle begins and ends.
         - **Minimum defrost time** Sets how long the cycle must run before it can finish.
     - type: markdown
@@ -722,7 +722,7 @@ views:
       - entity: number.room_temperature_neutral_zone
         name: Room temperature neutral zone
     - type: markdown
-      content: Sets the temperature band around the room target used by the heating control.
+      content: Sets the heating deadband around the room target. The deadband gives the controller room to tolerate small temperature changes before adjusting heating.
     - type: markdown
       content: "[Manual · p. 29](https://www.en.nilan.dk/Files/Files/Engelsk/Downloads/4.%20Software%20instructions/S24%20VP%2018%20M2%20EK%20GB.pdf#page=29)"
   - type: grid
