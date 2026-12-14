@@ -1,6 +1,7 @@
 {
   "domain": "nilan",
   "name": "Nilan",
+  "after_dependencies": ["frontend", "lovelace"],
   "codeowners": ["@veista"],
   "config_flow": true,
   "dependencies": ["modbus"],

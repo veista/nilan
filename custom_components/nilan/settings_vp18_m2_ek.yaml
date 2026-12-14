@@ -1,0 +1,745 @@
+# Entity references use <entity domain>.<Nilan unique ID>.
+views:
+- title: Nilan
+  path: home
+  type: sections
+  max_columns: 2
+  sections:
+  - type: grid
+    cards:
+    - type: markdown
+      content: |-
+        # <ha-icon icon="mdi:tune"></ha-icon> Operation and status
+
+        ---
+      text_only: true
+      grid_options:
+        columns: full
+    column_span: 2
+  - type: grid
+    cards:
+    - type: heading
+      heading: Language and date/time
+      icon: mdi:translate
+    - type: entities
+      show_header_toggle: false
+      entities:
+      - entity: select.hmi_language
+        name: Panel language
+      - entity: button.sync_time
+        name: Synchronise date and time
+    - type: markdown
+      content: |-
+        - **Panel language** Changes the language of the Nilan control panel.
+        - **Synchronise date and time** Sets the controller clock to Home Assistant’s current date and time. Set the individual date and time fields on the panel if needed.
+    - type: markdown
+      content: "[Manual · p. 8](https://www.en.nilan.dk/Files/Files/Engelsk/Downloads/4.%20Software%20instructions/S24%20VP%2018%20M2%20EK%20GB.pdf#page=8)"
+  - type: grid
+    cards:
+    - type: heading
+      heading: Operation mode
+      icon: mdi:power
+    - type: heading
+      heading: Unit and operation mode
+      icon: mdi:power
+      heading_style: subtitle
+    - type: tile
+      entity: climate.hvac
+      name: Operation mode
+      icon: mdi:power
+      hide_state: true
+      features:
+      - type: climate-hvac-modes
+      grid_options:
+        columns: full
+    - type: markdown
+      content: |-
+        - **Off** Stops normal operation.
+        - **Auto** Uses the configured operating settings.
+        - **Heat** Prevents cooling and bypass operation.
+        - **Cool** Allows cooling when the configured conditions are met.
+    - type: markdown
+      content: "[Manual · p. 9](https://www.en.nilan.dk/Files/Files/Engelsk/Downloads/4.%20Software%20instructions/S24%20VP%2018%20M2%20EK%20GB.pdf#page=9)"
+    - type: heading
+      heading: Main screen settings
+      icon: mdi:fan
+      heading_style: subtitle
+    - type: tile
+      entity: climate.hvac
+      name: Ventilation level
+      icon: mdi:fan
+      hide_state: true
+      features:
+      - type: climate-fan-modes
+      grid_options:
+        columns: full
+    - type: tile
+      entity: climate.hvac
+      name: Room temperature
+      icon: mdi:home-thermometer-outline
+      hide_state: true
+      features:
+      - type: target-temperature
+      grid_options:
+        columns: full
+    - type: markdown
+      content: Ventilation level sets the normal fan step. Room temperature is the target used by the controller.
+    - type: markdown
+      content: "[Manual · p. 5](https://www.en.nilan.dk/Files/Files/Engelsk/Downloads/4.%20Software%20instructions/S24%20VP%2018%20M2%20EK%20GB.pdf#page=5)"
+  - type: grid
+    cards:
+    - type: heading
+      heading: Alarm
+      icon: mdi:bell-alert-outline
+    - type: entities
+      show_header_toggle: false
+      entities:
+      - sensor.alarms_active
+      - binary_sensor.smoke_alarm
+      - entity: select.reset_alarm
+        name: Clear alarm
+    - type: markdown
+      content: Check the alarm details and address its cause before clearing it. The panel and the alarm list explain the alarm code.
+    - type: markdown
+      content: "[Manual · p. 10](https://www.en.nilan.dk/Files/Files/Engelsk/Downloads/4.%20Software%20instructions/S24%20VP%2018%20M2%20EK%20GB.pdf#page=10) · [Manual · p. 33](https://www.en.nilan.dk/Files/Files/Engelsk/Downloads/4.%20Software%20instructions/S24%20VP%2018%20M2%20EK%20GB.pdf#page=33)"
+  - type: grid
+    cards:
+    - type: heading
+      heading: Week programs
+      icon: mdi:calendar-week
+    - type: markdown
+      content: Use the Nilan panel to select or edit its three weekly programs. A program can set fan level and room temperature at scheduled times. The integration currently has no controls for the controller’s weekly programs.
+    - type: markdown
+      content: "[Manual · p. 12](https://www.en.nilan.dk/Files/Files/Engelsk/Downloads/4.%20Software%20instructions/S24%20VP%2018%20M2%20EK%20GB.pdf#page=12)"
+  - type: grid
+    cards:
+    - type: markdown
+      content: |-
+        # <ha-icon icon="mdi:home-thermometer-outline"></ha-icon> Comfort settings
+
+        ---
+      text_only: true
+      grid_options:
+        columns: full
+    column_span: 2
+  - type: grid
+    cards:
+    - type: heading
+      heading: Central heating
+      icon: mdi:radiator
+    - type: heading
+      heading: Heating and circulation
+      icon: mdi:radiator
+      heading_style: subtitle
+    - type: entities
+      show_header_toggle: false
+      entities:
+      - entity: select.central_heating_mode
+        name: Heating mode
+      - entity: select.circulation_pump_mode
+        name: Circulation pump
+      - binary_sensor.circulation_pump
+    - type: markdown
+      content: |-
+        - **Heating mode** Off disables central heating. Heating and Requirement (called Demand in the manual) select the heating strategy.
+        - **Circulation pump** Continuous runs the pump constantly. Energy runs it as needed.
+    - type: markdown
+      content: "[Manual · p. 13](https://www.en.nilan.dk/Files/Files/Engelsk/Downloads/4.%20Software%20instructions/S24%20VP%2018%20M2%20EK%20GB.pdf#page=13)"
+    - type: heading
+      heading: Flow temperature
+      icon: mdi:thermometer-water
+      heading_style: subtitle
+    - type: entities
+      show_header_toggle: false
+      entities:
+      - entity: number.central_heating_min_supply_temperature
+        name: Minimum flow temperature
+      - entity: number.central_heating_max_supply_temperature
+        name: Maximum flow temperature
+      - entity: number.outdoor_temperature_compensation_curve
+        name: Weather compensation curve
+      - entity: number.supply_heater_curve_offset
+        name: Heating curve offset
+      - sensor.central_heating_setpoint
+      - sensor.supply_water_temperature_t14
+    - type: markdown
+      content: |-
+        - **Minimum and maximum** Limit the temperature of water supplied to the heating circuit.
+        - **Weather compensation curve** Sets how the controller adjusts flow temperature with outdoor temperature.
+        - **Heating curve offset** Shifts the curve’s flow-temperature target.
+    - type: markdown
+      content: The demand-mode start delay is set on the Nilan panel.
+    - type: markdown
+      content: "[Manual · p. 13](https://www.en.nilan.dk/Files/Files/Engelsk/Downloads/4.%20Software%20instructions/S24%20VP%2018%20M2%20EK%20GB.pdf#page=13) · [Manual · p. 14](https://www.en.nilan.dk/Files/Files/Engelsk/Downloads/4.%20Software%20instructions/S24%20VP%2018%20M2%20EK%20GB.pdf#page=14)"
+  - type: grid
+    cards:
+    - type: heading
+      heading: Domestic hot water
+      icon: mdi:water-boiler
+    - type: heading
+      heading: Tank temperatures
+      heading_style: subtitle
+      icon: mdi:thermometer-water
+    - type: vertical-stack
+      cards:
+      - type: tile
+        entity: water_heater.top_water_heater
+        name: Electric supplementary heater
+        state_content:
+        - current_temperature
+        - temperature
+        tap_action:
+          action: more-info
+        icon_tap_action:
+          action: more-info
+      - type: markdown
+        content: The electric heater can assist when the upper tank sensor (T11) falls below this setpoint. A target of 0 °C means assistance is off. Tap the tile to change the target or operating mode.
+    - type: vertical-stack
+      cards:
+      - type: tile
+        entity: water_heater.bottom_water_heater
+        name: Hot water temperature
+        state_content:
+        - current_temperature
+        - temperature
+        tap_action:
+          action: more-info
+        icon_tap_action:
+          action: more-info
+      - type: markdown
+        content: The compressor heats water when the lower tank sensor (T12) falls below this setpoint. Tap the tile to edit it. The manual's range for this model is 5–60 °C.
+    - type: heading
+      heading: Treatment and priority
+      heading_style: subtitle
+      icon: mdi:calendar-cog
+    - type: vertical-stack
+      cards:
+      - type: entities
+        entities:
+        - entity: select.legionella_day
+          name: Day for legionella treatment
+      - type: markdown
+        content: |-
+          Choose a weekday for the weekly treatment. The cycle starts at 01:00 and requires the supplementary electric heater to be enabled.
+
+          **Legionella stop temperature** is the treatment target. Set it on the Nilan control panel.
+    - type: vertical-stack
+      cards:
+      - type: entities
+        entities:
+        - entity: select.compressor_heating_priority
+          name: Priority
+      - type: markdown
+        content: Choose whether the compressor prioritises hot water (Water) or supply-air cooling (Air) when both are needed.
+    - type: markdown
+      content: "[Nilan S24 VP 18 M2 EK GB manual · page 14](https://www.en.nilan.dk/Files/Files/Engelsk/Downloads/4.%20Software%20instructions/S24%20VP%2018%20M2%20EK%20GB.pdf#page=14)"
+  - type: grid
+    cards:
+    - type: heading
+      heading: Cooling
+      icon: mdi:snowflake
+    - type: entities
+      show_header_toggle: false
+      entities:
+      - entity: select.cooling_setpoint_offset
+        name: Cooling setpoint offset
+      - entity: select.cooling_mode_ventilation_level
+        name: Ventilation at cooling
+    - type: markdown
+      content: |-
+        - **Cooling setpoint offset** Active cooling can start when the extract-air temperature exceeds the room target by this amount.
+        - **Ventilation at cooling** Chooses the fan level during cooling. Off keeps the current level.
+    - type: markdown
+      content: "[Manual · p. 15](https://www.en.nilan.dk/Files/Files/Engelsk/Downloads/4.%20Software%20instructions/S24%20VP%2018%20M2%20EK%20GB.pdf#page=15)"
+  - type: grid
+    cards:
+    - type: heading
+      heading: Humidity control
+      icon: mdi:water-percent
+    - type: heading
+      heading: Low humidity
+      icon: mdi:water-percent
+      heading_style: subtitle
+    - type: tile
+      entity: climate.hvac
+      name: Low humidity threshold
+      icon: mdi:water-percent
+      hide_state: true
+      features:
+      - type: target-humidity
+      grid_options:
+        columns: full
+    - type: entities
+      show_header_toggle: false
+      entities:
+      - entity: select.low_humidity_ventilation_level
+        name: Ventilation at low humidity
+      - sensor.humidity
+    - type: markdown
+      content: Below the threshold, the controller can switch to the chosen low-humidity fan level.
+    - type: markdown
+      content: "[Manual · p. 16](https://www.en.nilan.dk/Files/Files/Engelsk/Downloads/4.%20Software%20instructions/S24%20VP%2018%20M2%20EK%20GB.pdf#page=16)"
+    - type: heading
+      heading: High humidity
+      icon: mdi:water-plus-outline
+      heading_style: subtitle
+    - type: entities
+      show_header_toggle: false
+      entities:
+      - entity: select.high_humidity_ventilation_level
+        name: Ventilation at high humidity
+      - entity: number.maximum_time_in_high_humidity_ventilation
+        name: Maximum boost time
+      - sensor.24h_average_humidity
+    - type: markdown
+      content: |-
+        - **Ventilation at high humidity** Chooses the fan level for temporary humidity rises against the recent average.
+        - **Maximum boost time** Caps the high-humidity ventilation period. It can end earlier as humidity falls.
+  - type: grid
+    cards:
+    - type: heading
+      heading: CO₂ control
+      icon: mdi:molecule-co2
+    - type: entities
+      show_header_toggle: false
+      entities:
+      - sensor.co2_sensor
+      - entity: select.co2_high_ventilation_level
+        name: Ventilation at high CO₂
+      - entity: number.co2_high_limit
+        name: High CO₂ level
+      - entity: number.co2_low_limit
+        name: Normal CO₂ level
+    - type: markdown
+      content: CO₂ ventilation requires the optional sensor and the Humidity + CO₂ service mode. Set the high fan level and the thresholds for increasing airflow and returning to normal. If your controller does not expose these settings in Home Assistant, use the Nilan panel.
+    - type: markdown
+      content: "[Manual · p. 17](https://www.en.nilan.dk/Files/Files/Engelsk/Downloads/4.%20Software%20instructions/S24%20VP%2018%20M2%20EK%20GB.pdf#page=17) · [Manual · p. 26](https://www.en.nilan.dk/Files/Files/Engelsk/Downloads/4.%20Software%20instructions/S24%20VP%2018%20M2%20EK%20GB.pdf#page=26)"
+  - type: grid
+    cards:
+    - type: heading
+      heading: Air exchange
+      icon: mdi:weather-windy
+    - type: heading
+      heading: Ventilation type
+      icon: mdi:weather-windy
+      heading_style: subtitle
+    - type: tile
+      entity: climate.hvac
+      name: Ventilation type
+      icon: mdi:weather-windy
+      hide_state: true
+      features:
+      - type: climate-preset-modes
+      grid_options:
+        columns: full
+    - type: markdown
+      content: |-
+        - **Water** Can pause supply air while producing hot water.
+        - **Comfort** Keeps supply and extract at the same fan level.
+        - **Energy** Adjusts supply air using the condenser temperature curve.
+    - type: entities
+      show_header_toggle: false
+      entities:
+      - entity: number.low_temperature_curve
+        name: Low temperature curve
+      - entity: number.high_temperature_curve
+        name: High temperature curve
+    - type: markdown
+      content: The two curve setpoints define the low and high fan steps in Energy mode.
+    - type: markdown
+      content: "[Manual · p. 18](https://www.en.nilan.dk/Files/Files/Engelsk/Downloads/4.%20Software%20instructions/S24%20VP%2018%20M2%20EK%20GB.pdf#page=18) · [Manual · p. 19](https://www.en.nilan.dk/Files/Files/Engelsk/Downloads/4.%20Software%20instructions/S24%20VP%2018%20M2%20EK%20GB.pdf#page=19)"
+    - type: heading
+      heading: Cold-weather operation
+      icon: mdi:weather-snowy
+      heading_style: subtitle
+    - type: entities
+      show_header_toggle: false
+      entities:
+      - entity: number.low_temperature_compressor_start_setpoint
+        name: Low-temperature compressor start
+      - entity: select.low_outdoor_temp_ventilation_level
+        name: Winter low fan level
+      - entity: number.low_outdoor_temp_setpoint
+        name: Winter low outdoor threshold
+    - type: markdown
+      content: |-
+        - **Low-temperature compressor start** Outdoor temperature at which the heat pump can start even without heating demand.
+        - **Winter low fan level and threshold** Choose the ventilation level used below the outdoor temperature threshold.
+  - type: grid
+    cards:
+    - type: heading
+      heading: Filter alarm
+      icon: mdi:air-filter
+    - type: entities
+      show_header_toggle: false
+      entities:
+      - entity: select.air_filter_alarm_interval
+        name: Days between filter changes
+      - sensor.days_since_air_filter_change
+      - sensor.days_to_air_filter_change
+    - type: markdown
+      content: Sets the reminder interval. The readings show elapsed and remaining days. Use the Alarm section after addressing a filter alarm.
+    - type: markdown
+      content: "[Manual · p. 19](https://www.en.nilan.dk/Files/Files/Engelsk/Downloads/4.%20Software%20instructions/S24%20VP%2018%20M2%20EK%20GB.pdf#page=19)"
+  - type: grid
+    cards:
+    - type: heading
+      heading: Temperature regulation
+      icon: mdi:thermometer
+    - type: heading
+      heading: Supply air limits
+      icon: mdi:thermometer
+      heading_style: subtitle
+    - type: entities
+      show_header_toggle: false
+      entities:
+      - entity: number.minimum_supply_air_temperature_in_summer
+        name: Summer minimum
+      - entity: number.maximum_supply_air_temperature_in_summer
+        name: Summer maximum
+      - entity: number.minimum_supply_air_temperature_in_winter
+        name: Winter minimum
+      - entity: number.maximum_supply_air_temperature_in_winter
+        name: Winter maximum
+    - type: markdown
+      content: These set the controller’s seasonal supply-air limits. Actual supply air can fall below the heating minimum when the house needs no heat.
+    - type: markdown
+      content: "[Manual · p. 20](https://www.en.nilan.dk/Files/Files/Engelsk/Downloads/4.%20Software%20instructions/S24%20VP%2018%20M2%20EK%20GB.pdf#page=20)"
+    - type: heading
+      heading: Summer and winter
+      icon: mdi:weather-partly-snowy
+      heading_style: subtitle
+    - type: entities
+      show_header_toggle: false
+      entities:
+      - entity: number.change_to_summer_state_setpoint
+        name: Summer / winter threshold
+      - sensor.climate_season
+    - type: markdown
+      content: Above this outdoor temperature the controller operates in summer mode. Below it, the controller operates in winter mode.
+  - type: grid
+    cards:
+    - type: markdown
+      content: |-
+        # <ha-icon icon="mdi:chart-box-outline"></ha-icon> Show data
+
+        ---
+      text_only: true
+      grid_options:
+        columns: full
+    column_span: 2
+  - type: grid
+    cards:
+    - type: heading
+      heading: Operation
+      icon: mdi:chart-box-outline
+    - type: entities
+      show_header_toggle: false
+      entities:
+      - sensor.control_state
+      - sensor.ventilation_state
+      - sensor.climate_season
+      - binary_sensor.compressor
+      - binary_sensor.defrost
+      - binary_sensor.circulation_pump
+      - binary_sensor.user_selection_1
+      - sensor.anode_state
+      - sensor.after_heating_type
+      - binary_sensor.heater_relay_1
+      - binary_sensor.heater_relay_2
+      - binary_sensor.heater_relay_3
+    - type: markdown
+      content: "[Manual · p. 11](https://www.en.nilan.dk/Files/Files/Engelsk/Downloads/4.%20Software%20instructions/S24%20VP%2018%20M2%20EK%20GB.pdf#page=11)"
+  - type: grid
+    cards:
+    - type: heading
+      heading: Temperatures and airflow
+      icon: mdi:thermometer
+    - type: entities
+      show_header_toggle: false
+      entities:
+      - sensor.controller_board_temperature_t0
+      - sensor.fresh_air_intake_temperature_t1
+      - sensor.condenser_temperature_t5
+      - sensor.waste_air_temperature_t6
+      - sensor.supply_air_temperature_t7
+      - sensor.return_air_temperature_t10
+      - sensor.supply_water_temperature_t14
+      - sensor.user_panel_temperature_t15
+      - sensor.humidity
+      - sensor.24h_average_humidity
+      - sensor.supply_fan_level
+      - sensor.return_fan_level
+      - sensor.supply_fan_speed
+      - sensor.return_fan_speed
+      - sensor.exchanger_efficiency
+      - sensor.modbus_version
+  - type: grid
+    cards:
+    - type: markdown
+      content: |-
+        # <ha-icon icon="mdi:tools"></ha-icon> Installer settings
+
+        ---
+      text_only: true
+      grid_options:
+        columns: full
+    - type: markdown
+      content: The manual reserves these settings for qualified installers. Each section links to the relevant instructions.
+      grid_options:
+        columns: full
+    - type: markdown
+      content: "[Manual · p. 21](https://www.en.nilan.dk/Files/Files/Engelsk/Downloads/4.%20Software%20instructions/S24%20VP%2018%20M2%20EK%20GB.pdf#page=21)"
+    column_span: 2
+  - type: grid
+    cards:
+    - type: heading
+      heading: User selection 1
+      icon: mdi:gesture-tap-button
+    - type: entities
+      show_header_toggle: false
+      entities:
+      - entity: select.user_function_1_mode
+        name: Program
+      - entity: number.user_selection_1_duration
+        name: Duration
+      - entity: select.user_selection_1_fan_speed_level
+        name: Fan level
+      - entity: number.user_selection_1_room_temperature
+        name: Room temperature
+      - entity: number.user_selection_1_offset_temperature
+        name: External heating offset
+    - type: markdown
+      content: |-
+        - **Program** Chooses what the external input does. The chosen program determines which other fields apply.
+        - **Duration** Sets the override time for a timed program.
+        - **Fan level and room temperature** Set the temporary fan step and room target where supported.
+        - **External heating offset** Shifts the external heating threshold when the offset program is selected.
+    - type: markdown
+      content: "[Manual · p. 22](https://www.en.nilan.dk/Files/Files/Engelsk/Downloads/4.%20Software%20instructions/S24%20VP%2018%20M2%20EK%20GB.pdf#page=22) · [Manual · p. 23](https://www.en.nilan.dk/Files/Files/Engelsk/Downloads/4.%20Software%20instructions/S24%20VP%2018%20M2%20EK%20GB.pdf#page=23)"
+  - type: grid
+    cards:
+    - type: heading
+      heading: User selection 2
+      icon: mdi:gesture-tap-button
+    - type: entities
+      show_header_toggle: false
+      entities:
+      - entity: select.user_function_2_mode
+        name: Program
+      - entity: number.user_selection_2_duration
+        name: Duration
+      - entity: select.user_selection_2_fan_speed_level
+        name: Fan level
+      - entity: number.user_selection_2_room_temperature
+        name: Room temperature
+      - entity: number.user_selection_2_offset_temperature
+        name: External heating offset
+    - type: markdown
+      content: |-
+        - **Program** Chooses what the external input does. The chosen program determines which other fields apply.
+        - **Duration** Sets the override time for a timed program.
+        - **Fan level and room temperature** Set the temporary fan step and room target where supported.
+        - **External heating offset** Shifts the external heating threshold when the offset program is selected.
+    - type: markdown
+      content: The manual requires the expansion board for User selection 2. This input takes priority over User selection 1 when both are active.
+    - type: markdown
+      content: "[Manual · p. 24](https://www.en.nilan.dk/Files/Files/Engelsk/Downloads/4.%20Software%20instructions/S24%20VP%2018%20M2%20EK%20GB.pdf#page=24) · [Manual · p. 25](https://www.en.nilan.dk/Files/Files/Engelsk/Downloads/4.%20Software%20instructions/S24%20VP%2018%20M2%20EK%20GB.pdf#page=25)"
+  - type: grid
+    cards:
+    - type: heading
+      heading: Central heating setup
+      icon: mdi:radiator
+    - type: entities
+      show_header_toggle: false
+      entities:
+      - entity: select.central_heating_type
+        name: Central heating type
+      - entity: number.supply_air_pid_integration_time
+        name: Heating PID integration time
+    - type: markdown
+      content: |-
+        - **Central heating type** Selects the installed heat source. The VP 18 M2 EK manual lists an electric boiler.
+        - **Heating PID integration time** Sets how quickly the heating control responds to a persistent difference from target.
+    - type: markdown
+      content: Use the panel for the output relay and circulation pump over-temperature cutout.
+    - type: markdown
+      content: "[Manual · p. 25](https://www.en.nilan.dk/Files/Files/Engelsk/Downloads/4.%20Software%20instructions/S24%20VP%2018%20M2%20EK%20GB.pdf#page=25)"
+  - type: grid
+    cards:
+    - type: heading
+      heading: Domestic hot water setup
+      icon: mdi:water-boiler
+    - type: entities
+      show_header_toggle: false
+      entities:
+      - entity: number.scalding_protection_setpoint
+        name: Scalding protection limit
+    - type: markdown
+      content: When the tank reaches this limit, the controller stops heating or cooling the supply air to avoid adding more heat to the tank. The manual ties higher limits to an installed anti-scald valve. The service-level enable setting for the supplementary heater is on the panel.
+    - type: markdown
+      content: "[Manual · p. 26](https://www.en.nilan.dk/Files/Files/Engelsk/Downloads/4.%20Software%20instructions/S24%20VP%2018%20M2%20EK%20GB.pdf#page=26)"
+  - type: grid
+    cards:
+    - type: heading
+      heading: Air quality
+      icon: mdi:molecule-co2
+    - type: entities
+      show_header_toggle: false
+      entities:
+      - entity: select.indoor_air_quality_control
+        name: Air quality function
+    - type: markdown
+      content: Choose whether the controller uses humidity, humidity plus CO₂, or neither. Humidity + CO₂ requires the optional CO₂ sensor.
+    - type: markdown
+      content: "[Manual · p. 26](https://www.en.nilan.dk/Files/Files/Engelsk/Downloads/4.%20Software%20instructions/S24%20VP%2018%20M2%20EK%20GB.pdf#page=26)"
+  - type: grid
+    cards:
+    - type: heading
+      heading: Air exchange setup
+      icon: mdi:timer-outline
+    - type: heading
+      heading: Limits and start delay
+      icon: mdi:timer-outline
+      heading_style: subtitle
+    - type: entities
+      show_header_toggle: false
+      entities:
+      - entity: select.minimum_ventilation_supply_level
+        name: Minimum supply fan level
+      - entity: select.minimum_ventilation_return_level
+        name: Minimum extract fan level
+      - entity: select.maximum_ventilation_return_level
+        name: Maximum extract fan level
+      - entity: number.fan_start_up_delay
+        name: Fan start delay
+    - type: markdown
+      content: The limits restrict the available fan steps. The start delay allows an installed damper to open before the fans start.
+    - type: markdown
+      content: "[Manual · p. 27](https://www.en.nilan.dk/Files/Files/Engelsk/Downloads/4.%20Software%20instructions/S24%20VP%2018%20M2%20EK%20GB.pdf#page=27)"
+    - type: heading
+      heading: Fan balancing
+      icon: mdi:fan
+      heading_style: subtitle
+    - type: entities
+      show_header_toggle: false
+      entities:
+      - entity: number.supply_fan_power_at_level_1
+        name: Supply · Level 1
+      - entity: number.supply_fan_power_at_level_2
+        name: Supply · Level 2
+      - entity: number.supply_fan_power_at_level_3
+        name: Supply · Level 3
+      - entity: number.supply_fan_power_at_level_4
+        name: Supply · Level 4
+    - type: entities
+      show_header_toggle: false
+      entities:
+      - entity: number.return_fan_power_at_level_1
+        name: Extract · Level 1
+      - entity: number.return_fan_power_at_level_2
+        name: Extract · Level 2
+      - entity: number.return_fan_power_at_level_3
+        name: Extract · Level 3
+      - entity: number.return_fan_power_at_level_4
+        name: Extract · Level 4
+    - type: markdown
+      content: These percentages set the output for each supply or extract fan step. The installer uses them to balance measured airflow.
+  - type: grid
+    cards:
+    - type: heading
+      heading: De-icing
+      icon: mdi:snowflake-melt
+    - type: entities
+      show_header_toggle: false
+      entities:
+      - entity: select.defrost_ventilation_level
+        name: Supply air during defrost
+      - entity: number.defrost_start_setpoint
+        name: T6 start temperature
+      - entity: number.defrost_stop_setpoint
+        name: T6 stop temperature
+      - entity: number.minimum_defrost_time
+        name: Minimum defrost time
+      - binary_sensor.defrost
+    - type: markdown
+      content: |-
+        - **Supply air during defrost** Chooses the fan behaviour while de-icing.
+        - **T6 start and stop** Set the evaporator temperatures at which the cycle begins and ends.
+        - **Minimum defrost time** Sets how long the cycle must run before it can finish.
+    - type: markdown
+      content: "[Manual · p. 28](https://www.en.nilan.dk/Files/Files/Engelsk/Downloads/4.%20Software%20instructions/S24%20VP%2018%20M2%20EK%20GB.pdf#page=28)"
+  - type: grid
+    cards:
+    - type: heading
+      heading: Temperature control
+      icon: mdi:thermometer
+    - type: entities
+      show_header_toggle: false
+      entities:
+      - entity: select.heat_source_select
+        name: Air heating source
+      - entity: number.low_room_temperature_setpoint
+        name: Low room temperature cutout
+    - type: markdown
+      content: |-
+        - **Air heating source** Selects the available heat source used to heat supply air.
+        - **Low room temperature cutout** Stops ventilation below this room temperature to limit further cooling.
+    - type: markdown
+      content: The external heating offset for the expansion board is set on the panel.
+    - type: markdown
+      content: "[Manual · p. 28](https://www.en.nilan.dk/Files/Files/Engelsk/Downloads/4.%20Software%20instructions/S24%20VP%2018%20M2%20EK%20GB.pdf#page=28)"
+  - type: grid
+    cards:
+    - type: heading
+      heading: Supply air control
+      icon: mdi:hvac
+    - type: entities
+      show_header_toggle: false
+      entities:
+      - entity: number.compressor_stop_time
+        name: Minimum compressor stop time
+    - type: markdown
+      content: The compressor must stay off for at least this long before it can restart. Home Assistant shows seconds. The manual describes the setting in minutes.
+    - type: markdown
+      content: "[Manual · p. 29](https://www.en.nilan.dk/Files/Files/Engelsk/Downloads/4.%20Software%20instructions/S24%20VP%2018%20M2%20EK%20GB.pdf#page=29)"
+  - type: grid
+    cards:
+    - type: heading
+      heading: Room temperature control
+      icon: mdi:home-thermometer-outline
+    - type: entities
+      show_header_toggle: false
+      entities:
+      - entity: number.room_temperature_neutral_zone
+        name: Room temperature neutral zone
+    - type: markdown
+      content: Sets the temperature band around the room target used by the heating control.
+    - type: markdown
+      content: "[Manual · p. 29](https://www.en.nilan.dk/Files/Files/Engelsk/Downloads/4.%20Software%20instructions/S24%20VP%2018%20M2%20EK%20GB.pdf#page=29)"
+  - type: grid
+    cards:
+    - type: heading
+      heading: Panel and service functions
+      icon: mdi:monitor-dashboard
+    - type: heading
+      heading: Panel settings
+      icon: mdi:monitor-dashboard
+      heading_style: subtitle
+    - type: entities
+      show_header_toggle: false
+      entities:
+      - entity: select.user_menu_lock
+        name: User menu lock
+    - type: markdown
+      content: Controls access to the controller’s user menu and Off key. The panel itself handles the home-screen layout, backlight, calibration, and humidity sensor type.
+    - type: markdown
+      content: "[Manual · p. 31](https://www.en.nilan.dk/Files/Files/Engelsk/Downloads/4.%20Software%20instructions/S24%20VP%2018%20M2%20EK%20GB.pdf#page=31) · [Manual · p. 32](https://www.en.nilan.dk/Files/Files/Engelsk/Downloads/4.%20Software%20instructions/S24%20VP%2018%20M2%20EK%20GB.pdf#page=32)"
+    - type: heading
+      heading: Other service functions
+      icon: mdi:tools
+      heading_style: subtitle
+    - type: markdown
+      content: Use the Nilan panel for restart configuration, save and restore, manual test, Modbus address, and controller data logging.
+    - type: markdown
+      content: "[Manual · p. 29](https://www.en.nilan.dk/Files/Files/Engelsk/Downloads/4.%20Software%20instructions/S24%20VP%2018%20M2%20EK%20GB.pdf#page=29) · [Manual · p. 30](https://www.en.nilan.dk/Files/Files/Engelsk/Downloads/4.%20Software%20instructions/S24%20VP%2018%20M2%20EK%20GB.pdf#page=30) · [Manual · p. 31](https://www.en.nilan.dk/Files/Files/Engelsk/Downloads/4.%20Software%20instructions/S24%20VP%2018%20M2%20EK%20GB.pdf#page=31)"
