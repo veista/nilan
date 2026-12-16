@@ -208,6 +208,8 @@ views:
           action: more-info
       - type: markdown
         content: The compressor heats water when the lower tank sensor (T12) falls below this setpoint. Tap the tile to edit it. The manual's range for this model is 5–60 °C.
+    - type: markdown
+      content: "[Manual · p. 14](https://www.en.nilan.dk/Files/Files/Engelsk/Downloads/4.%20Software%20instructions/S24%20VP%2018%20M2%20EK%20GB.pdf#page=14)"
     - type: heading
       heading: Legionella treatment
       heading_style: subtitle
@@ -303,6 +305,8 @@ views:
       content: |-
         - **Ventilation at high humidity** Chooses the boost fan level for a humidity rise relative to the rolling 24-hour average.
         - **Maximum boost time** Caps the boost duration. Boost can end early when humidity drops to within 3 percentage points of the average. If the timer expires, the humidity at that point becomes the new reference.
+    - type: markdown
+      content: "[Manual · p. 16](https://www.en.nilan.dk/Files/Files/Engelsk/Downloads/4.%20Software%20instructions/S24%20VP%2018%20M2%20EK%20GB.pdf#page=16)"
   - type: grid
     cards:
     - type: heading
