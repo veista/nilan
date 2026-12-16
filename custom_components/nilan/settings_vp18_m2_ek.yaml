@@ -373,8 +373,8 @@ views:
       content: |-
         - **Low-temperature compressor start** Outdoor temperature at which the heat pump can start even without heating demand.
         - **Winter low fan level and threshold** In Comfort mode, choose the fan step used below the outdoor temperature threshold. Off disables this override.
-
-        [Manual · p. 18](https://www.en.nilan.dk/Files/Files/Engelsk/Downloads/4.%20Software%20instructions/S24%20VP%2018%20M2%20EK%20GB.pdf#page=18)
+    - type: markdown
+      content: "[Manual · p. 18](https://www.en.nilan.dk/Files/Files/Engelsk/Downloads/4.%20Software%20instructions/S24%20VP%2018%20M2%20EK%20GB.pdf#page=18)"
   - type: grid
     cards:
     - type: heading
@@ -427,6 +427,8 @@ views:
       - sensor.climate_season
     - type: markdown
       content: Above this outdoor temperature the controller operates in summer mode. Below it, the controller operates in winter mode.
+    - type: markdown
+      content: "[Manual · p. 20](https://www.en.nilan.dk/Files/Files/Engelsk/Downloads/4.%20Software%20instructions/S24%20VP%2018%20M2%20EK%20GB.pdf#page=20)"
   - type: grid
     cards:
     - type: markdown
@@ -655,6 +657,8 @@ views:
         name: Extract · Level 4
     - type: markdown
       content: These percentages set the output for each supply or extract fan step. The installer uses them to balance measured airflow.
+    - type: markdown
+      content: "[Manual · p. 27](https://www.en.nilan.dk/Files/Files/Engelsk/Downloads/4.%20Software%20instructions/S24%20VP%2018%20M2%20EK%20GB.pdf#page=27)"
   - type: grid
     cards:
     - type: heading
