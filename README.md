@@ -52,6 +52,10 @@ You must have one interface type installed on your Nilan device for this Integra
 - This integration is available from HACS
 - Add Nilan from Integrations
 
+## Settings panel
+
+On Home Assistant 2026.12 or later, open **Settings → Devices & services → Nilan → Configure** as an administrator to see the manual-based settings panel for a VP 18cek (VP 18 M2 EK). The panel groups the existing controls and readings by manual section, with explanations and page links. When several supported units are connected, select the unit before editing its settings.
+
 ## Issues
 1. Before submitting an issue, read the previous <a href="https://github.com/veista/nilan/issues?q=">issues</a>, <a href="https://github.com/veista/nilan/wiki">wiki</a>, <a href="https://github.com/veista/nilan/discussions">discussions</a> and <a href="https://github.com/veista/nilan/releases">release notes</a>.
 2. If you have a CTS700 device, it is a long road to get it supported by this integration, open an issue and we will go forward there

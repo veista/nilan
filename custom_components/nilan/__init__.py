@@ -5,6 +5,7 @@ from __future__ import annotations
 import logging
 
 from homeassistant.config_entries import ConfigEntry
+from homeassistant.const import MAJOR_VERSION, MINOR_VERSION
 from homeassistant.core import HomeAssistant
 from homeassistant.exceptions import ConfigEntryNotReady
 from homeassistant.helpers.entity import Entity
@@ -24,6 +25,10 @@ PLATFORMS = [
 ]
 
 _LOGGER = logging.getLogger(__name__)
+_SETTINGS_PANEL_AVAILABLE = (MAJOR_VERSION, MINOR_VERSION) >= (2026, 12)
+
+if _SETTINGS_PANEL_AVAILABLE:
+    from .settings_panel import async_register_settings_entry
 
 
 async def async_setup_entry(hass: HomeAssistant, entry: ConfigEntry) -> bool:
@@ -46,6 +51,8 @@ async def async_setup_entry(hass: HomeAssistant, entry: ConfigEntry) -> bool:
     hass.data[DOMAIN][entry.entry_id] = device
 
     await hass.config_entries.async_forward_entry_setups(entry, PLATFORMS)
+    if _SETTINGS_PANEL_AVAILABLE and device.get_device_type == "VP 18cek":
+        async_register_settings_entry(hass, entry)
     # entry.async_on_unload(entry.async_on_state_change())
     return True
 
