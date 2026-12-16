@@ -373,6 +373,8 @@ views:
       content: |-
         - **Low-temperature compressor start** Outdoor temperature at which the heat pump can start even without heating demand.
         - **Winter low fan level and threshold** In Comfort mode, choose the fan step used below the outdoor temperature threshold. Off disables this override.
+
+        [Manual · p. 18](https://www.en.nilan.dk/Files/Files/Engelsk/Downloads/4.%20Software%20instructions/S24%20VP%2018%20M2%20EK%20GB.pdf#page=18)
   - type: grid
     cards:
     - type: heading
